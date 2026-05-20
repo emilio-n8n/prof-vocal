@@ -228,13 +228,3 @@ class HistoryScreen extends ConsumerWidget {
     return '${seconds}s';
   }
 }
-
-final allSessionsProvider = FutureProvider((ref) async {
-  final repo = ref.watch(sessionRepositoryProvider);
-  return repo.getAll();
-});
-
-final subjectProvider = FutureProvider.family((ref, int id) async {
-  final repo = ref.watch(subjectRepositoryProvider);
-  return repo.getById(id);
-});

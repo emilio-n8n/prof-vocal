@@ -159,8 +159,3 @@ class SubjectsScreen extends ConsumerWidget {
     );
   }
 }
-
-final allSubjectsProvider = FutureProvider((ref) async {
-  final repo = ref.watch(subjectRepositoryProvider);
-  return repo.getAll();
-});

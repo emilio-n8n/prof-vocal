@@ -22,9 +22,21 @@ class SubjectsDao extends DatabaseAccessor<AppDatabase>
 
   Future<List<Subject>> getRecentSubjects({int limit = 5}) =>
       (select(subjects)
-            ..orderBy([(s) => OrderingTerm.desc(s.lastSessionAt)])
+            ..orderBy([
+              (s) => OrderingTerm.desc(s.lastSessionAt),
+              (s) => OrderingTerm.desc(s.id),
+            ])
             ..limit(limit))
           .get();
+
+  Stream<List<Subject>> watchRecentSubjects({int limit = 5}) =>
+      (select(subjects)
+            ..orderBy([
+              (s) => OrderingTerm.desc(s.lastSessionAt),
+              (s) => OrderingTerm.desc(s.id),
+            ])
+            ..limit(limit))
+          .watch();
 
   Future<int> insertSubject(SubjectsCompanion subject) =>
       into(subjects).insert(subject);
