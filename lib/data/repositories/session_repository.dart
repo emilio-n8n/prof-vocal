@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart';
 
 import '../database/app_database.dart';
-import '../database/tables/sessions_table.dart';
 
 class SessionRepository {
   final AppDatabase _db;

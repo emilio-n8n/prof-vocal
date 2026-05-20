@@ -274,13 +274,3 @@ class SubjectDetailScreen extends ConsumerWidget {
     }
   }
 }
-
-final subjectProvider = FutureProvider.family((ref, int id) async {
-  final repo = ref.watch(subjectRepositoryProvider);
-  return repo.getById(id);
-});
-
-final subjectSessionsProvider = FutureProvider.family((ref, int subjectId) async {
-  final repo = ref.watch(sessionRepositoryProvider);
-  return repo.getForSubject(subjectId);
-});

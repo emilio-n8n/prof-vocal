@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart';
 
 import '../database/app_database.dart';
-import '../database/tables/subjects_table.dart';
 
 class SubjectRepository {
   final AppDatabase _db;
@@ -18,6 +17,9 @@ class SubjectRepository {
 
   Future<List<Subject>> getRecent({int limit = 5}) =>
       _db.subjectsDao.getRecentSubjects(limit: limit);
+
+  Stream<List<Subject>> watchRecent({int limit = 5}) =>
+      _db.subjectsDao.watchRecentSubjects(limit: limit);
 
   Future<int> create({
     required String title,

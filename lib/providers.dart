@@ -48,6 +48,32 @@ final audioServiceProvider = Provider<AudioService>((ref) {
   return service;
 });
 
+// Centralized reactive providers
+final recentSubjectsProvider = StreamProvider((ref) {
+  final repo = ref.watch(subjectRepositoryProvider);
+  return repo.watchRecent(limit: 5);
+});
+
+final allSubjectsProvider = StreamProvider((ref) {
+  final repo = ref.watch(subjectRepositoryProvider);
+  return repo.watchAll();
+});
+
+final subjectProvider = StreamProvider.family((ref, int id) {
+  final repo = ref.watch(subjectRepositoryProvider);
+  return repo.watchById(id);
+});
+
+final subjectSessionsProvider = StreamProvider.family((ref, int subjectId) {
+  final repo = ref.watch(sessionRepositoryProvider);
+  return repo.watchForSubject(subjectId);
+});
+
+final allSessionsProvider = StreamProvider((ref) {
+  final repo = ref.watch(sessionRepositoryProvider);
+  return repo.watchAll();
+});
+
 // Gemini Live service - managed per session
 final geminiLiveServiceProvider = Provider<GeminiLiveService>((ref) {
   final service = GeminiLiveService();

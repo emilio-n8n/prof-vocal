@@ -81,8 +81,13 @@ class HomeScreen extends ConsumerWidget {
                     }).toList(),
                   );
                 },
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Text('Erreur: $e'),
+                loading: () => const Center(
+                  child: Padding(
+                    padding: EdgeInsets.all(20.0),
+                    child: CircularProgressIndicator(),
+                  ),
+                ),
+                error: (e, _) => Center(child: Text('Erreur: $e')),
               ),
 
               const Spacer(),
@@ -228,9 +233,3 @@ class HomeScreen extends ConsumerWidget {
     return 'il y a ${(diff.inDays / 7).floor()}sem';
   }
 }
-
-// Provider for recent subjects
-final recentSubjectsProvider = FutureProvider((ref) async {
-  final repo = ref.watch(subjectRepositoryProvider);
-  return repo.getRecent(limit: 5);
-});
